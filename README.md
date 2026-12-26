@@ -1,3 +1,10 @@
+<p align="center"><picture>
+  <source media="(max-width: 600px)" srcset="docs/header-phone.svg">
+  <img src="docs/header.svg" width="960" alt="Gas Logger. A gas reading climbs and drops along a line, and the word Gas lights up whenever it is above 300.">
+</picture></p>
+
+I'm not working on this anymore. The code is here as I left it.
+
 # Gas sensor logging to Firebase with an ESP8266
 
 Reads an analog gas sensor on A0 and pushes the reading and a timestamp as JSON to the `/Gas` node of a Firebase Realtime Database. A reading above 300 prints "Gas" on the serial monitor.
@@ -9,7 +16,13 @@ Reads an analog gas sensor on A0 and pushes the reading and a timestamp as JSON 
 3. In [Gas Logger/Gas Logger.ino](Gas%20Logger/Gas%20Logger.ino), set `WIFI_SSID` and `WIFI_PASSWORD` at the top, and `database_url` and the legacy token in `setup()`. Don't commit the real values.
 4. Upload and open the serial monitor at 115200.
 
-## Things to know
+The first push looks like this, under a key Firebase makes up:
+
+```json
+{ "gas_sensor_analog": 212, "timestamp": "37" }
+```
+
+## Known problems
 
 - The timestamp is seconds since the board started, because the clock is never set.
 - The JSON object is reused and `add()` appends to it, so each push is bigger than the last.
